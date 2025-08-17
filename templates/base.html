@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Restaurant Menu</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container" style="max-width: 900px; margin: auto; padding: 20px;">
+        <nav>
+            <h1>🍽️ Welcome to The Bistro</h1>
+            <hr>
+        </nav>
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            <hr>
+            <p style="text-align: center;">&copy; 2025 The Bistro</p>
+        </footer>
+    </div>
+</body>
+</html>

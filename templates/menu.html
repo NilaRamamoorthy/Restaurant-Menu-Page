@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+    {% for category, dishes in menu.items() %}
+        <div class="menu-category">
+            <h2>{{ category }}</h2>
+            {% for dish in dishes %}
+                <div class="dish-card">
+                    <img src="{{ url_for('static', filename='images/' + dish.image) }}" alt="{{ dish.name }}">
+                    <div>
+                        <h4>{{ dish.name }}</h4>
+                        {% if not dish.available %}
+                            <p class="out-of-stock">Out of Stock</p>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+{% endblock %}
